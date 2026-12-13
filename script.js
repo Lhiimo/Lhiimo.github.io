@@ -2,6 +2,34 @@
 const workCards = document.querySelectorAll("#works .work-card");
 const emptyMessage = document.querySelector(".empty-message");
 
+const endureeonTrack = document.querySelector("#endureeon-track");
+if (endureeonTrack) {
+    const slides = [...endureeonTrack.children];
+    const dots = document.querySelectorAll("[data-endureeon-index]");
+    const currentIndex = () => Math.round(endureeonTrack.scrollLeft / endureeonTrack.clientWidth);
+    const showSlide = (index) => endureeonTrack.scrollTo({
+        left: ((index + slides.length) % slides.length) * endureeonTrack.clientWidth,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+    });
+    document.querySelectorAll("[data-endureeon-step]").forEach((button) => {
+        button.addEventListener("click", () => showSlide(currentIndex() + Number(button.dataset.endureeonStep)));
+    });
+    dots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.endureeonIndex))));
+    endureeonTrack.addEventListener("scroll", () => {
+        dots.forEach((dot, index) => {
+            if (index === currentIndex()) dot.setAttribute("aria-current", "true");
+            else dot.removeAttribute("aria-current");
+        });
+    }, { passive: true });
+    endureeonTrack.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            showSlide(currentIndex() + (event.key === "ArrowRight" ? 1 : -1));
+        }
+    });
+    slides.forEach((slide, index) => slide.addEventListener("focus", () => showSlide(index)));
+}
+
 const projects = {
     "baryonyx": {
         title: "Baryonyx — Creature Design",
@@ -51,7 +79,7 @@ const projects = {
     "laelaps": {
         title: "Laelaps",
         type: "Endureeon / Character / Work in progress",
-        description: "Laelaps is a character from Endureeon, a game I am developing independently. This gallery presents work-in-progress views of the character and an animation test exploring the rig in motion. The design, rig and animations are still in development.",
+        description: "Laelaps is one of Endureeon's antagonists, inspired by the legend of the hound that could never fail a hunt. These WIPs offer a glimpse into the development of her model and animations.",
         tags: ["Endureeon", "Character", "Personal Game", "Rigging", "Animation Test", "Work in Progress"],
         images: [
             "Images/Laelaps01.png",
@@ -62,7 +90,10 @@ const projects = {
             "Images/Laelaps06.png",
             "Images/Laelaps07.png",
             "Images/Laelaps08.png",
-            "Images/Laelaps(Animation_test).mp4"
+            "Images/Laelaps(Animation_test).mp4",
+            "Images/Laelaps PonchoBlock.mp4",
+            "Images/Laelaps Shooting(Poncho corrected).mp4",
+            "Images/Laelaps InvisibilityOn.mp4"
         ],
         links: []
     },
@@ -257,6 +288,7 @@ function setCaseMedia(project, index) {
 
     caseThumbnails.querySelectorAll(".case-thumbnail").forEach((button, buttonIndex) => {
         button.classList.toggle("is-active", buttonIndex === index);
+        button.setAttribute("aria-pressed", String(buttonIndex === index));
     });
 }
 
@@ -294,10 +326,25 @@ function openProject(projectId) {
         button.setAttribute("aria-label", `Show ${project.title} ${isVideoFile(source) ? "video" : "image"} ${index + 1}`);
 
         if (isVideoFile(source)) {
-            const thumbnail = document.createElement("span");
-            thumbnail.className = "case-thumbnail-label";
-            thumbnail.textContent = "Video";
-            button.append(thumbnail);
+            const thumbnail = document.createElement("video");
+            thumbnail.className = "case-thumbnail-preview";
+            thumbnail.muted = true;
+            thumbnail.playsInline = true;
+            thumbnail.preload = "metadata";
+            thumbnail.setAttribute("aria-hidden", "true");
+            // Show an early frame without playing or downloading the full clip.
+            thumbnail.addEventListener("loadedmetadata", () => {
+                if (Number.isFinite(thumbnail.duration) && thumbnail.duration > 0) {
+                    thumbnail.currentTime = Math.min(0.2, thumbnail.duration / 2);
+                }
+            }, { once: true });
+            thumbnail.src = source;
+
+            const play = document.createElement("span");
+            play.className = "case-thumbnail-play";
+            play.setAttribute("aria-hidden", "true");
+            play.textContent = "▶";
+            button.append(thumbnail, play);
         } else {
             const thumbnail = document.createElement("img");
             thumbnail.src = source;

@@ -41,10 +41,32 @@
                     </div>
                 </div>
 
-                <figure class="hero-art">
-                    <img src="Images/empty-palace-main.png" alt="Empty Palace artwork by Lhimo">
-                    <figcaption>Featured artwork: Empty Palace</figcaption>
-                </figure>
+                <div class="hero-art endureeon-carousel" role="region" aria-roledescription="carousel" aria-label="Endureeon — game in development">
+                    <div class="endureeon-heading"><strong>Endureeon</strong><span>A personal game in development</span></div>
+                    <div class="endureeon-track" id="endureeon-track" tabindex="0" aria-label="Endureeon characters and creatures">
+                        <button class="endureeon-slide" type="button" data-project="laelaps" aria-label="Explore Laelaps">
+                            <img src="Images/Laelaps01.png" alt="Laelaps, an Endureeon antagonist, by Lhimo">
+                            <span>Laelaps, the Huntress <span aria-hidden="true">↗</span></span>
+                        </button>
+                        <button class="endureeon-slide" type="button" data-project="aion" aria-label="Explore Aion">
+                            <img src="Images/Aion posing.png" alt="Aion character development for Endureeon" loading="lazy">
+                            <span>Aion <span aria-hidden="true">↗</span></span>
+                        </button>
+                        <button class="endureeon-slide" type="button" data-project="baryonyx" aria-label="Explore Baryonyx">
+                            <img src="Images/Baryonyx02.png" alt="Baryonyx creature design for Endureeon" loading="lazy">
+                            <span>Barriri, the Baryonyx <span aria-hidden="true">↗</span></span>
+                        </button>
+                    </div>
+                    <div class="endureeon-controls">
+                        <button type="button" data-endureeon-step="-1" aria-label="Previous Endureeon work" aria-controls="endureeon-track">←</button>
+                        <div class="endureeon-dots" aria-label="Choose an Endureeon work">
+                            <button type="button" data-endureeon-index="0" aria-label="Show Laelaps" aria-current="true"></button>
+                            <button type="button" data-endureeon-index="1" aria-label="Show Aion"></button>
+                            <button type="button" data-endureeon-index="2" aria-label="Show Baryonyx"></button>
+                        </div>
+                        <button type="button" data-endureeon-step="1" aria-label="Next Endureeon work" aria-controls="endureeon-track">→</button>
+                    </div>
+                </div>
             </section>
 
             <section class="section-band intro-grid" aria-label="Professional focus">
